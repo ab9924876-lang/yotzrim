@@ -121,27 +121,21 @@
     if (!res.ok) throw new Error('lead ' + res.status);
   }
 
-  // ---------- התראה במייל על פנייה חדשה (FormSubmit, חינמי) ----------
-  // הכתובת נקבעת ב-config.js בשדה notifyEmail. אם השדה ריק, לא נשלח מייל.
+  // ---------- התראה מעוצבת במייל על פנייה חדשה ----------
+  // נשלחת לשירות Google Apps Script בחשבון של העמותה (הקוד ב-supabase/email-notify.gs).
+  // הכתובת נקבעת ב-config.js בשדה notifyUrl. אם השדה ריק, לא נשלח מייל.
   function notifyByEmail(lead) {
-    const to = CFG.notifyEmail;
-    if (!to) return;
-    // שליחה כטופס רגיל (ולא JSON), כדי שהדפדפן לא יחסום אותה ושתישלח גם אם סוגרים את הדף
+    const url = CFG.notifyUrl;
+    if (!url) return;
+    // שליחה כטופס רגיל, כדי שהדפדפן לא יחסום אותה ושתישלח גם אם סוגרים את הדף
     const body = new URLSearchParams({
-      _subject: 'פנייה חדשה מהאתר: ' + lead.name,
-      _template: 'table',
-      _captcha: 'false',
-      'שם': lead.name,
-      'טלפון': lead.phone,
-      'במה מדובר': lead.service || '',
-      'פרטים': lead.message || ''
+      name: lead.name,
+      phone: lead.phone,
+      service: lead.service || '',
+      message: lead.message || ''
     });
-    fetch('https://formsubmit.co/ajax/' + encodeURIComponent(to), {
-      method: 'POST',
-      keepalive: true,
-      headers: { Accept: 'application/json' },
-      body
-    }).catch(() => { /* הפנייה כבר נשמרה באזור הניהול */ });
+    fetch(url, { method: 'POST', mode: 'no-cors', keepalive: true, body })
+      .catch(() => { /* הפנייה כבר נשמרה באזור הניהול */ });
   }
 
   // ---------- טופס הפניות ----------

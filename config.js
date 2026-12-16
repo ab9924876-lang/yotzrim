@@ -5,6 +5,6 @@
 window.SITE_CONFIG = {
   supabaseUrl: 'https://tqwvifveilrrcsubqglu.supabase.co',
   supabaseKey: 'sb_publishable_rMN6kd4uwe9l0StGEDsdIw_w9v-PFLD',
-  // לאן נשלחת התראה במייל על כל פנייה חדשה מהטופס. ריק = בלי התראה
-  notifyEmail: 'yotzrimbesimcha@gmail.com'
+  // שירות ההתראה המעוצבת במייל (Google Apps Script בחשבון של העמותה). ריק = בלי התראה
+  notifyUrl: 'https://script.google.com/macros/s/AKfycbzlDRE5NDglLqgvvT7G-wupIC5rdYyVjxH7gEsV4Jj7dWOp7wbviYR5jWK_yVhDt8b92g/exec'
 };
