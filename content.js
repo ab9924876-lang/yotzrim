@@ -128,6 +128,7 @@
     if (!to) return;
     fetch('https://formsubmit.co/ajax/' + encodeURIComponent(to), {
       method: 'POST',
+      keepalive: true, // נשלח גם אם הפונה סוגר את הדף מיד
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify({
         _subject: 'פנייה חדשה מהאתר: ' + lead.name,
