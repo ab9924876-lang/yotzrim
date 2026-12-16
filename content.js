@@ -126,19 +126,21 @@
   function notifyByEmail(lead) {
     const to = CFG.notifyEmail;
     if (!to) return;
+    // שליחה כטופס רגיל (ולא JSON), כדי שהדפדפן לא יחסום אותה ושתישלח גם אם סוגרים את הדף
+    const body = new URLSearchParams({
+      _subject: 'פנייה חדשה מהאתר: ' + lead.name,
+      _template: 'table',
+      _captcha: 'false',
+      'שם': lead.name,
+      'טלפון': lead.phone,
+      'במה מדובר': lead.service || '',
+      'פרטים': lead.message || ''
+    });
     fetch('https://formsubmit.co/ajax/' + encodeURIComponent(to), {
       method: 'POST',
-      keepalive: true, // נשלח גם אם הפונה סוגר את הדף מיד
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({
-        _subject: 'פנייה חדשה מהאתר: ' + lead.name,
-        _template: 'table',
-        _captcha: 'false',
-        'שם': lead.name,
-        'טלפון': lead.phone,
-        'במה מדובר': lead.service || '',
-        'פרטים': lead.message || ''
-      })
+      keepalive: true,
+      headers: { Accept: 'application/json' },
+      body
     }).catch(() => { /* הפנייה כבר נשמרה באזור הניהול */ });
   }
 
