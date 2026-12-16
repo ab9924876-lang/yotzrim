@@ -121,6 +121,26 @@
     if (!res.ok) throw new Error('lead ' + res.status);
   }
 
+  // ---------- התראה במייל על פנייה חדשה (FormSubmit, חינמי) ----------
+  // הכתובת נקבעת ב-config.js בשדה notifyEmail. אם השדה ריק, לא נשלח מייל.
+  function notifyByEmail(lead) {
+    const to = CFG.notifyEmail;
+    if (!to) return;
+    fetch('https://formsubmit.co/ajax/' + encodeURIComponent(to), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({
+        _subject: 'פנייה חדשה מהאתר: ' + lead.name,
+        _template: 'table',
+        _captcha: 'false',
+        'שם': lead.name,
+        'טלפון': lead.phone,
+        'במה מדובר': lead.service || '',
+        'פרטים': lead.message || ''
+      })
+    }).catch(() => { /* הפנייה כבר נשמרה באזור הניהול */ });
+  }
+
   // ---------- טופס הפניות ----------
   function setupForm() {
     const form = document.getElementById('lead-form');
@@ -147,6 +167,7 @@
       say('שולח...');
       try {
         await addLead(lead);
+        notifyByEmail(lead);
         form.querySelectorAll('.lead__field, .lead__submit, .lead__msg').forEach(el => { el.hidden = true; });
         form.querySelector('.lead__done').hidden = false;
       } catch {

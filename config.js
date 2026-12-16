@@ -4,5 +4,7 @@
 // המפתח הציבורי מיועד להיות גלוי באתר. אף פעם לא שמים כאן את המפתח הסודי (service_role / secret).
 window.SITE_CONFIG = {
   supabaseUrl: 'https://tqwvifveilrrcsubqglu.supabase.co',
-  supabaseKey: 'sb_publishable_rMN6kd4uwe9l0StGEDsdIw_w9v-PFLD'
+  supabaseKey: 'sb_publishable_rMN6kd4uwe9l0StGEDsdIw_w9v-PFLD',
+  // לאן נשלחת התראה במייל על כל פנייה חדשה מהטופס. ריק = בלי התראה
+  notifyEmail: 'yotzrimbesimcha@gmail.com'
 };
